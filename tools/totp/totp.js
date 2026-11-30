@@ -84,7 +84,11 @@ function initializeTotp() {
   const copy = document.querySelector('#copy');
   const result = document.querySelector('#result');
   const code = document.querySelector('#code');
+  const timer = document.querySelector('#totp-timer');
+  const validity = document.querySelector('#validity');
+  const countdown = document.querySelector('#countdown');
   const status = document.querySelector('#status');
+  const animateTimer = window.matchMedia('(prefers-reduced-motion: no-preference)');
   let session = null;
 
   function feedback(message, error = false) {
@@ -120,9 +124,22 @@ function initializeTotp() {
     const current = session;
     if (!current?.key) return;
 
-    const seconds = Math.floor(Date.now() / 1000);
+    const seconds = Date.now() / 1000;
     const counter = Math.floor(seconds / current.period);
-    if (current.counter === counter) return;
+    const remaining = current.period - seconds % current.period;
+    const shownSeconds = Math.ceil(remaining);
+    const windowChanged = current.counter !== counter;
+
+    if (current.shownSeconds !== shownSeconds) {
+      current.shownSeconds = shownSeconds;
+      countdown.textContent = shownSeconds + ' 秒';
+      validity.value = shownSeconds;
+      validity.setAttribute('aria-valuetext', '剩余 ' + shownSeconds + ' 秒');
+    }
+    const fill = animateTimer.matches ? remaining : shownSeconds;
+    timer.toggleAttribute('data-window-reset', windowChanged);
+    timer.style.setProperty('--totp-remaining', (fill / current.period * 100) + '%');
+    if (!windowChanged) return;
 
     current.counter = counter;
     current.code = '';
@@ -184,6 +201,7 @@ function initializeTotp() {
     }
     if (session !== current) return;
 
+    validity.max = period;
     result.hidden = false;
     generate.disabled = false;
     current.timer = setInterval(refresh, 200);

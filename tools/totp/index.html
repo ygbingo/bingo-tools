@@ -32,8 +32,16 @@
       </form>
 
       <section class="code-box" id="result" aria-labelledby="code-label" hidden>
-        <p class="hint" id="code-label">当前验证码</p>
-        <p class="code" id="code"></p>
+        <div class="code-readout">
+          <div>
+            <p class="hint" id="code-label">当前验证码</p>
+            <p class="code" id="code"></p>
+          </div>
+          <div class="totp-timer" id="totp-timer">
+            <progress id="validity" aria-label="当前验证码剩余时间" value="0"></progress>
+            <span id="countdown" aria-hidden="true"></span>
+          </div>
+        </div>
         <div class="actions"><button id="copy" type="button" disabled>复制验证码</button></div>
       </section>
       <p class="feedback" id="status" role="status"></p>

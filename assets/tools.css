@@ -118,12 +118,67 @@ button:disabled, button.primary:disabled { border-color: var(--border); backgrou
 }
 
 .code-box p { margin: 0; }
+.code-readout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
 .code-box .code {
   margin-block: .25rem;
   font: 750 clamp(1.9rem, 9vw, 3.25rem)/1.2 ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   letter-spacing: .04em;
   user-select: all;
+}
+
+@property --totp-remaining {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+.totp-timer {
+  --timer-fill: var(--accent);
+  --timer-track: var(--border);
+  position: relative;
+  display: grid;
+  flex: none;
+  width: clamp(3.25rem, 16vw, 3.75rem);
+  aspect-ratio: 1;
+  place-items: center;
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.totp-timer::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--timer-fill) var(--totp-remaining, 100%), var(--timer-track) 0);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - .24rem), #000 calc(100% - .24rem + 1px));
+  content: "";
+}
+
+.totp-timer progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.totp-timer span {
+  max-width: calc(100% - .75rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .totp-timer:not([data-window-reset]) { transition: --totp-remaining 180ms linear; }
+}
+
+@media (forced-colors: active) {
+  .totp-timer { --timer-fill: CanvasText; --timer-track: GrayText; }
+  .totp-timer::before { forced-color-adjust: none; }
 }
 
 .image-preview {
