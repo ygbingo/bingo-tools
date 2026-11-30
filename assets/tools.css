@@ -126,9 +126,6 @@ button:disabled, button.primary:disabled { border-color: var(--border); backgrou
   user-select: all;
 }
 
-.validity { display: flex; align-items: center; gap: .65rem; }
-.validity progress { width: min(9rem, 45%); height: .5rem; accent-color: var(--accent); }
-
 .image-preview {
   margin: 1rem 0;
   border: 1px solid var(--border);

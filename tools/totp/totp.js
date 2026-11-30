@@ -84,8 +84,6 @@ function initializeTotp() {
   const copy = document.querySelector('#copy');
   const result = document.querySelector('#result');
   const code = document.querySelector('#code');
-  const validity = document.querySelector('#validity');
-  const countdown = document.querySelector('#countdown');
   const status = document.querySelector('#status');
   let session = null;
 
@@ -124,12 +122,6 @@ function initializeTotp() {
 
     const seconds = Math.floor(Date.now() / 1000);
     const counter = Math.floor(seconds / current.period);
-    const remaining = current.period - seconds % current.period;
-    if (current.remaining !== remaining) {
-      current.remaining = remaining;
-      countdown.textContent = '剩余 ' + remaining + ' 秒';
-      validity.value = remaining;
-    }
     if (current.counter === counter) return;
 
     current.counter = counter;
@@ -192,7 +184,6 @@ function initializeTotp() {
     }
     if (session !== current) return;
 
-    validity.max = period;
     result.hidden = false;
     generate.disabled = false;
     current.timer = setInterval(refresh, 200);
