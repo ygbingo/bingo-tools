@@ -36,50 +36,65 @@
 }
 
 .language-icon {
+  --ball-seam: #888e9a;
   position: relative;
   display: block;
   overflow: hidden;
-  inline-size: 1.35rem;
-  block-size: 1.35rem;
-  border: 1.5px solid currentColor;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1px solid currentColor;
   border-radius: 50%;
+  color: var(--ink);
   background: var(--paper);
+  pointer-events: none;
 }
 
 .language-icon::after {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset -3px -1px 4px rgb(23 34 60 / 20%);
+  box-shadow: inset -2px -2px 4px rgb(23 34 60 / 18%);
   content: "";
 }
 
-.globe-surface {
-  position: absolute;
-  inset: 0 auto 0 0;
-  display: flex;
-  width: 200%;
-}
-
-.globe-surface > span {
-  position: relative;
-  flex: 1;
-}
-
-.globe-surface > span::before,
-.globe-surface > span::after {
+.ball-surface {
   position: absolute;
   inset: 0;
+  background: repeating-conic-gradient(from -2deg, var(--ball-seam) 0deg 4deg, transparent 4deg 72deg);
+}
+
+.ball-surface::before,
+.ball-surface > span {
+  position: absolute;
   background: currentColor;
+  clip-path: polygon(50% 0%, 98% 35%, 79% 91%, 21% 91%, 2% 35%);
+}
+
+.ball-surface::before {
+  inset: 29%;
   content: "";
 }
 
-.globe-surface > span::before {
-  clip-path: polygon(4% 24%, 13% 14%, 33% 14%, 40% 26%, 28% 34%, 23% 49%, 31% 54%, 41% 54%, 40% 66%, 30% 87%, 25% 87%, 24% 69%, 16% 56%, 8% 46%);
+.ball-surface > span {
+  inset: -15% auto auto 31%;
+  inline-size: 38%;
+  block-size: 39%;
+  transform: rotate(var(--panel-turn, 0deg));
+  transform-origin: center calc(100% * 65 / 39);
 }
 
-.globe-surface > span::after {
-  clip-path: polygon(53% 25%, 64% 18%, 78% 20%, 94% 24%, 96% 40%, 87% 53%, 79% 41%, 69% 44%, 73% 55%, 65% 72%, 57% 69%, 56% 52%, 49% 44%);
+.ball-surface > span:nth-child(2) { --panel-turn: 72deg; }
+.ball-surface > span:nth-child(3) { --panel-turn: 144deg; }
+.ball-surface > span:nth-child(4) { --panel-turn: 216deg; }
+.ball-surface > span:nth-child(5) { --panel-turn: 288deg; }
+
+@media (forced-colors: active) {
+  .language-icon {
+    --ball-seam: GrayText;
+    color: CanvasText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
 }
 
 .language-menu {
@@ -102,12 +117,12 @@
   list-style: none;
 }
 
-.globe-motion { display: none; }
+.ball-motion { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .globe-surface { animation: globe-rotation 5s linear infinite; }
-  .globe-surface[data-reversed] { animation-direction: reverse; }
-  .globe-surface[data-paused] { animation-play-state: paused; }
+  .ball-surface { animation: ball-rotation 5s linear infinite; }
+  .ball-surface[data-reversed] { animation-direction: reverse; }
+  .ball-surface[data-paused] { animation-play-state: paused; }
 
   .language-options[open] .language-menu {
     transform-origin: top right;
@@ -118,7 +133,7 @@
 
   .language-options summary:active .language-icon { transform: scale(.91); }
 
-  .globe-motion:not([hidden]) {
+  .ball-motion:not([hidden]) {
     display: flex;
     align-items: center;
     gap: .5rem;
@@ -129,11 +144,11 @@
     cursor: pointer;
   }
 
-  .globe-motion input { accent-color: var(--accent); }
+  .ball-motion input { accent-color: var(--accent); }
 }
 
-@keyframes globe-rotation {
-  to { transform: translateX(-50%); }
+@keyframes ball-rotation {
+  to { transform: rotate(1turn); }
 }
 
 @keyframes language-menu-in {

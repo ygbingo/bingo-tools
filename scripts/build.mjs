@@ -72,9 +72,9 @@ function renderNavigation(language, page, messages) {
     back + '<details class="language-options"><summary aria-label="' +
     escapeHtml(messages['common.language'] + ' · ' + language.name) +
     '" aria-keyshortcuts="ArrowLeft ArrowRight"><span class="language-icon" aria-hidden="true">' +
-    '<span class="globe-surface"><span></span><span></span></span></span></summary>' +
-    '<div class="language-menu"><ul>' + links + '</ul><label class="globe-motion" hidden>' +
-    '<input type="checkbox" checked> ' + escapeHtml(messages['common.globeRotation']) +
+    '<span class="ball-surface">' + '<span></span>'.repeat(5) + '</span></span></summary>' +
+    '<div class="language-menu"><ul>' + links + '</ul><label class="ball-motion" hidden>' +
+    '<input type="checkbox" checked> ' + escapeHtml(messages['common.ballRotation']) +
     '</label></div></details></nav>';
 }
 

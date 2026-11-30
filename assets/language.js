@@ -1,20 +1,20 @@
 const options = document.querySelector('.language-options');
 const trigger = options.querySelector('summary');
 const menu = options.querySelector('.language-menu');
-const surface = options.querySelector('.globe-surface');
-const motionSetting = options.querySelector('.globe-motion');
+const surface = options.querySelector('.ball-surface');
+const motionSetting = options.querySelector('.ball-motion');
 const motionInput = motionSetting.querySelector('input');
 const mouseCanHover = matchMedia('(any-hover: hover)');
 
 function setRotationDirection(reverse = !surface.hasAttribute('data-reversed')) {
   if (surface.hasAttribute('data-reversed') === reverse) return;
 
-  const rotation = surface.getAnimations?.().find((animation) => animation.animationName === 'globe-rotation');
+  const rotation = surface.getAnimations?.().find((animation) => animation.animationName === 'ball-rotation');
   const duration = rotation?.effect.getTiming().duration;
   const elapsed = rotation?.currentTime;
   surface.toggleAttribute('data-reversed', reverse);
 
-  // Mirror the phase so switching direction leaves the same land under the cursor.
+  // Mirror the phase so switching direction preserves the ball’s angle.
   if (typeof elapsed === 'number' && typeof duration === 'number' && duration > 0) {
     rotation.currentTime = (duration - elapsed % duration) % duration;
   }
