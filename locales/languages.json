@@ -1,0 +1,10 @@
+[
+  { "tag": "zh-CN", "name": "简体中文", "path": "" },
+  { "tag": "zh-Hant", "name": "繁體中文", "path": "zh-hant" },
+  { "tag": "en", "name": "English", "path": "en" },
+  { "tag": "ja", "name": "日本語", "path": "ja" },
+  { "tag": "ko", "name": "한국어", "path": "ko" },
+  { "tag": "es", "name": "Español", "path": "es" },
+  { "tag": "pt-BR", "name": "Português (Brasil)", "path": "pt-br" },
+  { "tag": "fr", "name": "Français", "path": "fr" }
+]

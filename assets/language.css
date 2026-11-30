@@ -1,0 +1,180 @@
+.site-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  margin-block-end: 1rem;
+}
+
+.site-navigation .back-link {
+  margin-block-end: 0;
+  margin-inline-end: auto;
+}
+
+.language-options {
+  position: relative;
+  margin-inline-start: auto;
+}
+
+.language-options summary {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: .5rem;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.language-options summary::-webkit-details-marker { display: none; }
+
+.language-options summary:hover,
+.language-options[open] summary {
+  color: var(--accent);
+  background: var(--paper);
+}
+
+.language-icon {
+  --ball-seam: #888e9a;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  pointer-events: none;
+}
+
+.language-icon::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset -2px -2px 4px rgb(23 34 60 / 18%);
+  content: "";
+}
+
+.ball-surface {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from -2deg, var(--ball-seam) 0deg 4deg, transparent 4deg 72deg);
+}
+
+.ball-surface::before,
+.ball-surface > span {
+  position: absolute;
+  background: currentColor;
+  clip-path: polygon(50% 0%, 98% 35%, 79% 91%, 21% 91%, 2% 35%);
+}
+
+.ball-surface::before {
+  inset: 29%;
+  content: "";
+}
+
+.ball-surface > span {
+  inset: -15% auto auto 31%;
+  inline-size: 38%;
+  block-size: 39%;
+  transform: rotate(var(--panel-turn, 0deg));
+  transform-origin: center calc(100% * 65 / 39);
+}
+
+.ball-surface > span:nth-child(2) { --panel-turn: 72deg; }
+.ball-surface > span:nth-child(3) { --panel-turn: 144deg; }
+.ball-surface > span:nth-child(4) { --panel-turn: 216deg; }
+.ball-surface > span:nth-child(5) { --panel-turn: 288deg; }
+
+@media (forced-colors: active) {
+  .language-icon {
+    --ball-seam: GrayText;
+    color: CanvasText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+}
+
+.language-menu {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  inline-size: min(12rem, calc(100vw - 2rem));
+  padding: .25rem;
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  background: var(--paper);
+  box-shadow: 0 .4rem 1.2rem rgb(23 34 60 / 12%);
+  font-size: .875rem;
+}
+
+.language-menu ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ball-motion { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ball-surface { animation: ball-rotation 5s linear infinite; }
+  .ball-surface[data-reversed] { animation-direction: reverse; }
+  .ball-surface[data-paused] { animation-play-state: paused; }
+
+  .language-options[open] .language-menu {
+    transform-origin: top right;
+    animation: language-menu-in 130ms ease-out both;
+  }
+
+  .language-menu:dir(rtl) { transform-origin: top left; }
+
+  .language-options summary:active .language-icon { transform: scale(.91); }
+
+  .ball-motion:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-block-start: .25rem;
+    padding: .45rem .6rem;
+    border-block-start: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .ball-motion input { accent-color: var(--accent); }
+}
+
+@keyframes ball-rotation {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes language-menu-in {
+  from { opacity: 0; transform: scale(.97); }
+}
+
+.language-options a,
+.language-options [aria-current] {
+  display: block;
+  padding: .45rem .6rem;
+  border-radius: .35rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.language-options a:hover,
+.language-options [aria-current] {
+  background: var(--page);
+  color: var(--accent);
+}
+
+.language-options [aria-current] {
+  font-weight: 650;
+}
+
+.language-options :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
