@@ -146,6 +146,7 @@ for (const [path, html] of files) {
 if (!checkOnly) {
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist);
+  await cp(new URL('public/', root), dist, { recursive: true });
   await cp(new URL('assets/', root), new URL('assets/', dist), { recursive: true });
   for (const page of Object.values(pages)) {
     if (page.script) {
