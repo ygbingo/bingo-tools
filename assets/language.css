@@ -38,43 +38,106 @@
 .language-icon {
   position: relative;
   display: block;
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
+  overflow: hidden;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
   border: 1.5px solid currentColor;
   border-radius: 50%;
+  background: var(--paper);
 }
 
-.language-icon::before,
 .language-icon::after {
   position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset -3px -1px 4px rgb(23 34 60 / 20%);
   content: "";
 }
 
-.language-icon::before {
-  inset: -1.5px .23rem;
-  border-inline: 1.5px solid currentColor;
-  border-radius: 50%;
+.globe-surface {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: 200%;
 }
 
-.language-icon::after {
-  inset-inline: 0;
-  inset-block-start: calc(50% - .75px);
-  border-block-start: 1.5px solid currentColor;
+.globe-surface > span {
+  position: relative;
+  flex: 1;
 }
 
-.language-options ul {
+.globe-surface > span::before,
+.globe-surface > span::after {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  content: "";
+}
+
+.globe-surface > span::before {
+  clip-path: polygon(4% 24%, 13% 14%, 33% 14%, 40% 26%, 28% 34%, 23% 49%, 31% 54%, 41% 54%, 40% 66%, 30% 87%, 25% 87%, 24% 69%, 16% 56%, 8% 46%);
+}
+
+.globe-surface > span::after {
+  clip-path: polygon(53% 25%, 64% 18%, 78% 20%, 94% 24%, 96% 40%, 87% 53%, 79% 41%, 69% 44%, 73% 55%, 65% 72%, 57% 69%, 56% 52%, 49% 44%);
+}
+
+.language-menu {
   position: absolute;
   z-index: 5;
+  inset-block-start: 100%;
   inset-inline-end: 0;
   inline-size: min(12rem, calc(100vw - 2rem));
   padding: .25rem;
-  margin: .25rem 0 0;
-  list-style: none;
   border: 1px solid var(--border);
   border-radius: .6rem;
   background: var(--paper);
   box-shadow: 0 .4rem 1.2rem rgb(23 34 60 / 12%);
   font-size: .875rem;
+}
+
+.language-menu ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.globe-motion { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .globe-surface { animation: globe-rotation 5s linear infinite; }
+  .globe-surface[data-reversed] { animation-direction: reverse; }
+  .globe-surface[data-paused] { animation-play-state: paused; }
+
+  .language-options[open] .language-menu {
+    transform-origin: top right;
+    animation: language-menu-in 130ms ease-out both;
+  }
+
+  .language-menu:dir(rtl) { transform-origin: top left; }
+
+  .language-options summary:active .language-icon { transform: scale(.91); }
+
+  .globe-motion:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-block-start: .25rem;
+    padding: .45rem .6rem;
+    border-block-start: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .globe-motion input { accent-color: var(--accent); }
+}
+
+@keyframes globe-rotation {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes language-menu-in {
+  from { opacity: 0; transform: scale(.97); }
 }
 
 .language-options a,

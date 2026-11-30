@@ -71,7 +71,11 @@ function renderNavigation(language, page, messages) {
   return '<nav class="site-navigation" aria-label="' + escapeHtml(messages['common.nav']) + '">' +
     back + '<details class="language-options"><summary aria-label="' +
     escapeHtml(messages['common.language'] + ' · ' + language.name) +
-    '"><span class="language-icon" aria-hidden="true"></span></summary><ul>' + links + '</ul></details></nav>';
+    '" aria-keyshortcuts="ArrowLeft ArrowRight"><span class="language-icon" aria-hidden="true">' +
+    '<span class="globe-surface"><span></span><span></span></span></span></summary>' +
+    '<div class="language-menu"><ul>' + links + '</ul><label class="globe-motion" hidden>' +
+    '<input type="checkbox" checked> ' + escapeHtml(messages['common.globeRotation']) +
+    '</label></div></details></nav>';
 }
 
 function renderSeo(language, page) {
