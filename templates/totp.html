@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{t:totp.description}}">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>{{title}}</title>
+  {{seo}}
+  <link rel="stylesheet" href="{{asset:assets/language.css}}">
+  <link rel="stylesheet" href="{{asset:assets/tools.css}}">
+  <script type="module" src="{{asset:tools/totp/totp.js}}"></script>
+</head>
+<body>
+  <main class="shell">
+    {{navigation}}
+    <header class="page-header">
+      <h1>{{t:totp.title}}</h1>
+      <p class="intro">{{t:totp.intro}}</p>
+    </header>
+    <section class="tool-panel" aria-label="{{t:totp.settings}}">
+      <form id="totp-form" action="./" method="post" autocomplete="off">
+        <div class="field">
+          <label for="secret">{{t:totp.secret}}</label>
+          <input id="secret" type="password" required maxlength="2048" autocomplete="off" autocorrect="off"
+                 autocapitalize="none" spellcheck="false" aria-describedby="key-help">
+          <span class="hint" id="key-help">{{t:totp.keyHelp}}</span>
+        </div>
+        <div class="actions">
+          <button id="generate" type="submit" class="primary" disabled>{{t:home.totpAction}}</button>
+          <button id="clear" type="button" disabled>{{t:totp.clear}}</button>
+        </div>
+      </form>
+
+      <section class="code-box" id="result" aria-labelledby="code-label" hidden>
+        <div class="code-readout">
+          <div>
+            <p class="hint" id="code-label">{{t:totp.current}}</p>
+            <p class="code" id="code"></p>
+          </div>
+          <div class="totp-timer" id="totp-timer">
+            <progress id="validity" aria-label="{{t:totp.timer}}" value="0"></progress>
+            <span id="countdown" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="actions"><button id="copy" type="button" disabled>{{t:totp.copy}}</button></div>
+      </section>
+      <p class="feedback" id="status" role="status"></p>
+      <noscript>{{t:totp.noScript}}</noscript>
+    </section>
+  </main>
+  {{messages}}
+</body>
+</html>

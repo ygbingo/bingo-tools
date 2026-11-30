@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{t:home.description}}">
+  <title>{{title}}</title>
+  {{seo}}
+  <link rel="stylesheet" href="{{asset:assets/language.css}}">
+  <link rel="stylesheet" href="{{asset:assets/tools.css}}">
+  <link rel="stylesheet" href="{{asset:assets/home.css}}">
+  <script type="module" src="{{asset:assets/home-scene.js}}"></script>
+</head>
+<body>
+  <main class="home-shell">
+    {{navigation}}
+    <header class="home-hero">
+      <div class="hero-copy">
+        <h1>{{t:common.home}}</h1>
+        <p>{{t:home.intro}}</p>
+      </div>
+      <div class="hero-art" id="hero-art">
+        <div class="scene-fallback" aria-hidden="true">
+          <span class="fallback-tile tool-icon icon--image"></span>
+          <span class="fallback-tile tool-icon icon--signature"></span>
+          <span class="fallback-tile tool-icon icon--totp"></span>
+        </div>
+        <canvas id="tool-scene" aria-hidden="true"></canvas>
+        <button class="scene-button" id="rotate-scene" type="button" hidden>{{t:home.rotate}}</button>
+      </div>
+    </header>
+    <nav aria-label="{{t:home.directory}}">
+      <ul class="tool-grid">
+        <li><a class="tool-card" data-tool="signature" href="{{page:signature}}">
+          <span class="tool-icon icon--signature" aria-hidden="true"></span>
+          <h2>{{t:signature.title}}</h2>
+          <p>{{t:home.signSummary}}</p>
+          <span class="card-action" aria-hidden="true">{{t:home.signAction}}</span>
+        </a></li>
+        <li><a class="tool-card" data-tool="image" href="{{page:image-resize}}">
+          <span class="tool-icon icon--image" aria-hidden="true"></span>
+          <h2>{{t:resize.title}}</h2>
+          <p>{{t:home.resizeSummary}}</p>
+          <span class="card-action" aria-hidden="true">{{t:home.resizeAction}}</span>
+        </a></li>
+        <li><a class="tool-card" data-tool="totp" href="{{page:totp}}">
+          <span class="tool-icon icon--totp" aria-hidden="true"></span>
+          <h2>{{t:totp.title}}</h2>
+          <p>{{t:home.totpSummary}}</p>
+          <span class="card-action" aria-hidden="true">{{t:home.totpAction}}</span>
+        </a></li>
+      </ul>
+    </nav>
+  </main>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" fetchpriority="low"
+          data-cf-beacon='{"token":"c7432d80e27f497aa43b46e504a66990"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

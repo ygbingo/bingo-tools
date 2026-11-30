@@ -1,3 +1,5 @@
+import { message, formatSeconds } from '../../assets/i18n.js';
+
 const base32Alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 const totpHashes = new Map([
   ['SHA1', 'SHA-1'],
@@ -11,7 +13,7 @@ function decodeBase32(value) {
   const paddingByRemainder = [0, null, 6, null, 4, 3, null, 1];
   const expectedPadding = match && paddingByRemainder[match[1].length % 8];
   if (!match || expectedPadding === null || (match[2].length && match[2].length !== expectedPadding)) {
-    throw new Error('请输入有效的 Base32 密钥。');
+    throw new Error(message('totp.invalidBase32'));
   }
 
   const symbols = match[1].toUpperCase();
@@ -30,7 +32,7 @@ function decodeBase32(value) {
   }
   if (buffer !== 0) {
     bytes.fill(0);
-    throw new Error('Base32 密钥末尾无效，请核对原始密钥。');
+    throw new Error(message('totp.invalidTail'));
   }
   return bytes;
 }
@@ -45,10 +47,10 @@ function parseTotpInput(value) {
   try {
     url = new URL(input);
   } catch {
-    throw new Error('请输入有效的 otpauth://totp 链接。');
+    throw new Error(message('totp.invalidLink'));
   }
   if (url.hostname.toLowerCase() !== 'totp') {
-    throw new Error('请粘贴以 otpauth://totp 开头的链接。');
+    throw new Error(message('totp.invalidPrefix'));
   }
 
   const params = url.searchParams;
@@ -56,7 +58,7 @@ function parseTotpInput(value) {
   const digits = params.get('digits') ?? '6';
   const period = params.get('period') ?? '30';
   if (!hash || !/^[68]$/.test(digits) || !/^[1-9]\d*$/.test(period) || !Number.isSafeInteger(Number(period))) {
-    throw new Error('链接的哈希算法、验证码位数或刷新周期无效。');
+    throw new Error(message('totp.invalidOptions'));
   }
 
   return {
@@ -98,7 +100,7 @@ function initializeTotp() {
 
   if (!globalThis.crypto?.subtle) {
     input.disabled = true;
-    feedback('请在支持 Web Crypto 的浏览器中通过 HTTPS 打开此工具。', true);
+    feedback(message('totp.webCrypto'), true);
     return;
   }
   generate.disabled = false;
@@ -132,9 +134,9 @@ function initializeTotp() {
 
     if (current.shownSeconds !== shownSeconds) {
       current.shownSeconds = shownSeconds;
-      countdown.textContent = shownSeconds + ' 秒';
+      countdown.textContent = formatSeconds(shownSeconds);
       validity.value = shownSeconds;
-      validity.setAttribute('aria-valuetext', '剩余 ' + shownSeconds + ' 秒');
+      validity.setAttribute('aria-valuetext', message('totp.remaining', { duration: countdown.textContent }));
     }
     const fill = animateTimer.matches ? remaining : shownSeconds;
     timer.toggleAttribute('data-window-reset', windowChanged);
@@ -159,7 +161,7 @@ function initializeTotp() {
     } catch {
       if (session !== current) return;
       stop();
-      feedback('暂时无法生成验证码，请重新输入密钥。', true);
+      feedback(message('totp.generateError'), true);
     }
   }
 
@@ -193,7 +195,7 @@ function initializeTotp() {
     } catch {
       if (session === current) {
         stop();
-        feedback('无法读取此密钥，请核对密钥后重试。', true);
+        feedback(message('totp.importError'), true);
       }
       return;
     } finally {
@@ -205,7 +207,7 @@ function initializeTotp() {
     result.hidden = false;
     generate.disabled = false;
     current.timer = setInterval(refresh, 200);
-    feedback('已生成验证码。');
+    feedback(message('totp.generated'));
     await refresh();
   });
 
@@ -214,14 +216,14 @@ function initializeTotp() {
     if (!current?.code) return;
     if (current.counter !== Math.floor(Date.now() / 1000 / current.period)) {
       await refresh();
-      if (session === current && current.code) feedback('验证码已刷新，请再点一次复制。');
+      if (session === current && current.code) feedback(message('totp.refreshed'));
       return;
     }
     try {
       await navigator.clipboard.writeText(current.code);
       if (session !== current) return;
       current.copied = true;
-      feedback('已复制验证码。');
+      feedback(message('totp.copied'));
     } catch {
       if (session !== current) return;
       const selection = window.getSelection();
@@ -229,13 +231,13 @@ function initializeTotp() {
       range.selectNodeContents(code);
       selection?.removeAllRanges();
       selection?.addRange(range);
-      feedback('请手动复制验证码。');
+      feedback(message('totp.copyManually'));
     }
   });
 
   clear.addEventListener('click', () => {
     reset();
-    feedback('已清除密钥和验证码。');
+    feedback(message('totp.cleared'));
     input.focus();
   });
   document.addEventListener('visibilitychange', () => {

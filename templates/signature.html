@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{t:signature.description}}">
+  <title>{{title}}</title>
+  {{seo}}
+  <link rel="stylesheet" href="{{asset:assets/language.css}}">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf1fa;
+      --paper: #fff;
+      --ink: #17223c;
+      --muted: #536078;
+      --border: #d9e2f2;
+      --accent: #284bcd;
+      --accent-hover: #203da9;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+
+    main {
+      width: min(100% - 2rem, 56rem);
+      margin-inline: auto;
+      padding-block: clamp(2.5rem, 8vh, 5rem) 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+      font-weight: 650;
+      text-underline-offset: .2em;
+    }
+
+    .back-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -.06em;
+    }
+
+    .intro {
+      margin: .75rem 0 1.75rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .editor {
+      padding: clamp(.875rem, 2.6vw, 1.5rem);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 32px -24px #344f87a0;
+    }
+
+    .editor-header, .toolbar, .editing-actions, .format {
+      display: flex;
+      align-items: center;
+    }
+
+    .editor-header, .toolbar {
+      justify-content: space-between;
+      gap: .75rem;
+    }
+
+    .editor-header { margin-bottom: .875rem; }
+    .editor-header h2 { margin: 0; font-size: 1rem; }
+
+    .format {
+      gap: .45rem;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .format::before {
+      content: "";
+      width: 1rem;
+      height: 1rem;
+      border: 1px solid var(--border);
+      border-radius: .2rem;
+      background: conic-gradient(#e3eafb 25%, #fff 0 50%, #e3eafb 0 75%, #fff 0) 0 0 / 8px 8px;
+    }
+
+    .surface {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      background: radial-gradient(circle, #dce5f5 1px, transparent 1.2px) #f9fbff 0 0 / 16px 16px;
+    }
+
+    .surface::before {
+      content: "";
+      position: absolute;
+      inset: 68% 6% auto;
+      border-bottom: 1px dashed #b8c7e2;
+      pointer-events: none;
+    }
+
+    canvas {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      color: var(--muted);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .placeholder[hidden] { display: none; }
+    .toolbar { margin-top: 1rem; flex-wrap: wrap; }
+    .editing-actions { gap: .5rem; }
+
+    button {
+      min-height: 2.75rem;
+      padding: .55rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: .55rem;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover:enabled { background: #f1f5fd; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    button:disabled { color: #647189; background: #f3f6fb; cursor: default; }
+
+    .download {
+      min-width: 8.5rem;
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+
+    .download:hover:enabled { background: var(--accent-hover); }
+    .download:disabled { border-color: var(--border); background: #e8eefb; }
+
+    .note {
+      min-height: 1.5em;
+      margin: .8rem 0 0;
+      color: var(--muted);
+      font-size: .875rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 26rem) {
+      .download { width: 100%; }
+    }
+  </style>
+  <script type="module" src="{{asset:tools/signature/signature.js}}"></script>
+</head>
+<body>
+  <main>
+    {{navigation}}
+    <h1>{{t:signature.title}}</h1>
+    <p class="intro" id="instructions">{{t:signature.intro}}</p>
+
+    <section class="editor" aria-labelledby="pad-title">
+      <div class="editor-header">
+        <h2 id="pad-title">{{t:signature.pad}}</h2>
+        <span class="format">{{t:signature.format}}</span>
+      </div>
+
+      <div class="surface">
+        <canvas id="pad" width="1600" height="800" aria-labelledby="pad-title" aria-describedby="instructions"></canvas>
+        <p class="placeholder" id="placeholder" aria-hidden="true">{{t:signature.placeholder}}</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="editing-actions">
+          <button type="button" id="undo" disabled>{{t:signature.undo}}</button>
+          <button type="button" id="clear" disabled>{{t:signature.clear}}</button>
+        </div>
+        <button type="button" class="download" id="download" disabled>{{t:common.download}}</button>
+      </div>
+      <p class="note" id="status" role="status">{{t:signature.hint}}</p>
+      <noscript>{{t:signature.noScript}}</noscript>
+    </section>
+  </main>
+  {{messages}}
+
+</body>
+</html>
